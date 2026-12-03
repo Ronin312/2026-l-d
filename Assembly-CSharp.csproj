@@ -65,6 +65,7 @@
     <Compile Include="Assets\Scripts\Rebind\ResetBindButton.cs" />
     <Compile Include="Assets\Scripts\Skills\TeleportSkill.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\Scriptable\RuneShamanEnemyData.cs" />
+    <Compile Include="Assets\Scripts\PlayerStuf\PlayerAnimationControl.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\EnemyProjectile.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\ChainHunter.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\ShieldBuff.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="Assets\Scripts\UI\MainMenuStuf.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\CheckAttackScript.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\SwarmSpider.cs" />
+    <Compile Include="Assets\Scripts\Parallax\ParallaxLayer.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerControl.cs" />
     <Compile Include="Assets\Scripts\Skills\DashSkill.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\EnemyBase.cs" />
