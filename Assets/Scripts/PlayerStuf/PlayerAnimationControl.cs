@@ -106,7 +106,7 @@ namespace FrostGame.PlayerStuf
                 }
 
                 //bottom direction move
-                if (vector.x == 0 && vector.y < 0 && directionIndex != 5)
+                if (vector.x == 0 && vector.y < 0)
                 {
                     directionIndex = 5;
                     if (directionIndex != lastDirectionIndex)
@@ -118,7 +118,7 @@ namespace FrostGame.PlayerStuf
                 }
 
                 //left bottom direction move
-                if (vector.x < 0 && vector.y < 0 && directionIndex != 6)
+                if (vector.x < 0 && vector.y < 0)
                 {
                     directionIndex = 6;
                     if (directionIndex != lastDirectionIndex)
@@ -130,7 +130,7 @@ namespace FrostGame.PlayerStuf
                 }
 
                 //left direction move
-                if (vector.x < 0 && vector.y == 0 && directionIndex != 7)
+                if (vector.x < 0 && vector.y == 0)
                 {
                     directionIndex = 7;
                     if (directionIndex != lastDirectionIndex)
@@ -142,7 +142,7 @@ namespace FrostGame.PlayerStuf
                 }
 
                 //left up direction move
-                if (vector.x < 0 && vector.y > 0 && directionIndex != 8)
+                if (vector.x < 0 && vector.y > 0)
                 {
                     directionIndex = 8;
                     if (directionIndex != lastDirectionIndex)
@@ -167,7 +167,7 @@ namespace FrostGame.PlayerStuf
 
         private void RightUpCornerAnimation(Vector2 vector)
         {
-            if (Math.Abs(vector.x) > Math.Abs(vector.y))
+            if (Math.Abs(vector.x) >= Math.Abs(vector.y))
             {
                 RightAnimation();
             }
@@ -190,7 +190,7 @@ namespace FrostGame.PlayerStuf
 
         private void RightBottomCornerAnimation(Vector2 vector)
         {
-            if (Math.Abs(vector.x) > Math.Abs(vector.y))
+            if (Math.Abs(vector.x) >= Math.Abs(vector.y))
             {
                 RightAnimation();
             }
@@ -213,7 +213,7 @@ namespace FrostGame.PlayerStuf
 
         private void LeftBottomCornerAnimation(Vector2 vector)
         {
-            if (Math.Abs(vector.x) > Math.Abs(vector.y))
+            if (Math.Abs(vector.x) >= Math.Abs(vector.y))
             {
                 LeftAnimation();
             }
@@ -236,7 +236,7 @@ namespace FrostGame.PlayerStuf
 
         private void LeftUpCornerAnimation(Vector2 vector)
         {
-            if (Math.Abs(vector.x) > Math.Abs(vector.y))
+            if (Math.Abs(vector.x) >= Math.Abs(vector.y))
             {
                 LeftAnimation();
             }
