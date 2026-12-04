@@ -242,6 +242,19 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -1669,6 +1682,54 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":8.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
+      0: -5027509340213622084
+      1: -2374222918679686493
+      10: -8655818156195654838
+      11: 6346318911325233748
+      12: 1840059084634729652
+      13: 1127223760459724062
+      14: 2450565909728410856
+      15: -3165705482850905674
+      16: -5774996654182199871
+      17: 4443897450750874535
+      18: 5661049957185019681
+      19: 8474981341611232960
+      2: -761933863725385812
+      20: 6836142153017594085
+      21: 2185498278340178504
+      22: 430984766625829748
+      23: -1317986280940093683
+      24: -8326724806951850010
+      25: 8914089594741642868
+      26: 276181914589855336
+      27: 588497054336764479
+      28: -540048619370252142
+      29: -3511060238418154924
+      3: -5906598218874874896
+      30: -6691012767228139306
+      31: 8251907811329543855
+      32: -8946788012438720712
+      33: -3538851436377425636
+      34: 5837620518785745679
+      35: 735763825654373507
+      36: -6766607325196344940
+      37: 7123294266852565953
+      38: 1812952166184403864
+      39: 765628930423093814
+      4: -1816755548282093316
+      40: 3140112598110723769
+      41: -1761356356439173420
+      42: -4344009131248462207
+      43: 9089047170882561291
+      44: -8699157891823377207
+      45: 1744244361374601134
+      46: 2612548079664777360
+      5: 2008176328888099268
+      6: 6967745887157389618
+      7: 6501298950303736333
+      8: -3181606171480048652
+      9: -7010260848350730462
+      other: 3221110418805894947
       uuu_itspkr38132_0: -1233503686
       uuu_itspkr38132_1: 2047757566
       uuu_itspkr38132_10: -2038769090

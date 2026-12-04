@@ -14,67 +14,68 @@ public class SpriteProcessor : AssetPostprocessor
 
     void OnPreprocessTexture()
     {
-        Debug.Log("Importing asset to " + assetPath);
-        if(assetPath.Contains("itspkr"))
-        {
-            TextureImporter textureImporter = (TextureImporter)assetImporter;
-            textureImporter.textureType = TextureImporterType.Sprite;
-            textureImporter.spriteImportMode = SpriteImportMode.Multiple;
-            textureImporter.mipmapEnabled = false;
-            textureImporter.filterMode = FilterMode.Point;
-            textureImporter.spritePixelsPerUnit = TileGen.tileSize;
-        }
+        // Debug.Log("Importing asset to " + assetPath);
+        // if (!assetPath.StartsWith("Assets/TileGen")) return;
+        // if(assetPath.Contains("itspkr"))
+        // {
+        //     TextureImporter textureImporter = (TextureImporter)assetImporter;
+        //     textureImporter.textureType = TextureImporterType.Sprite;
+        //     textureImporter.spriteImportMode = SpriteImportMode.Multiple;
+        //     textureImporter.mipmapEnabled = false;
+        //     textureImporter.filterMode = FilterMode.Point;
+        //     textureImporter.spritePixelsPerUnit = TileGen.tileSize;
+        // }
     }
 
     public void OnPostprocessTexture(Texture2D texture)
     {
-        TileGen tileGen = new TileGen();
-
-        int spriteSize = TileGen.tileSize;
-        int count = 8;
-
-        List<SpriteMetaData> metas = new List<SpriteMetaData>();
-        List<SpriteMetaData> metasExtras = new List<SpriteMetaData>();
-        List<SpriteMetaData> finalMetas = new List<SpriteMetaData>();
-        int i = -8;
-        for (int y = count; y > 0; --y)
-        {
-            for (int x = 0; x < count; ++x)
-            {
-                SpriteMetaData meta = new SpriteMetaData();
-                meta.rect = new Rect(x * spriteSize, (y * spriteSize) - spriteSize, spriteSize, spriteSize);
-                meta.name = "a";
-                i++;
-
-                metas.Add(meta);
-            }
-        }
-        for (int z = metas.Count; z > 0; z--)
-        {
-                if (z == 63 || z == 62 || z == 61 || z == 60 || z == 59 || z == 58 || z == 57 || z == 56 || z == 55 || z == 54 || z == 53 || z == 47 || z == 39 || z == 31 || z == 23 || z == 15 || z == 7)
-                {
-                SpriteMetaData tempData = metas[z];
-                tempData.name = "other";
-                metas[z] = tempData;
-                metasExtras.Add(tempData);
-                metas.RemoveAt(z);
-                }
-        }
-        for (int u = 0; u < metas.Count; u++)
-        {
-            SpriteMetaData tempData = metas[u];
-            tempData.name = u.ToString();
-            finalMetas.Add(tempData);
-        }
-    
-        for (int r = 0; r < metasExtras.Count; r++)
-        {
-            finalMetas.Add(metasExtras[r]);
-        }
-
-        TextureImporter textureImporter = (TextureImporter)assetImporter;
-        textureImporter.spritesheet = finalMetas.ToArray();
-        tileGen.Refresh();
+        // TileGen tileGen = new TileGen();
+        //
+        // int spriteSize = TileGen.tileSize;
+        // int count = 8;
+        //
+        // List<SpriteMetaData> metas = new List<SpriteMetaData>();
+        // List<SpriteMetaData> metasExtras = new List<SpriteMetaData>();
+        // List<SpriteMetaData> finalMetas = new List<SpriteMetaData>();
+        // int i = -8;
+        // for (int y = count; y > 0; --y)
+        // {
+        //     for (int x = 0; x < count; ++x)
+        //     {
+        //         SpriteMetaData meta = new SpriteMetaData();
+        //         meta.rect = new Rect(x * spriteSize, (y * spriteSize) - spriteSize, spriteSize, spriteSize);
+        //         meta.name = "a";
+        //         i++;
+        //
+        //         metas.Add(meta);
+        //     }
+        // }
+        // for (int z = metas.Count; z > 0; z--)
+        // {
+        //         if (z == 63 || z == 62 || z == 61 || z == 60 || z == 59 || z == 58 || z == 57 || z == 56 || z == 55 || z == 54 || z == 53 || z == 47 || z == 39 || z == 31 || z == 23 || z == 15 || z == 7)
+        //         {
+        //         SpriteMetaData tempData = metas[z];
+        //         tempData.name = "other";
+        //         metas[z] = tempData;
+        //         metasExtras.Add(tempData);
+        //         metas.RemoveAt(z);
+        //         }
+        // }
+        // for (int u = 0; u < metas.Count; u++)
+        // {
+        //     SpriteMetaData tempData = metas[u];
+        //     tempData.name = u.ToString();
+        //     finalMetas.Add(tempData);
+        // }
+        //
+        // for (int r = 0; r < metasExtras.Count; r++)
+        // {
+        //     finalMetas.Add(metasExtras[r]);
+        // }
+        //
+        // TextureImporter textureImporter = (TextureImporter)assetImporter;
+        // textureImporter.spritesheet = finalMetas.ToArray();
+        // //tileGen.Refresh();
     }
 
     public void OnPostprocessSprites(Texture2D texture, Sprite[] sprites)
@@ -654,7 +655,7 @@ public class TileGen : MonoBehaviour
     [ContextMenu("Refresh")]
     public void Refresh()
     {
-        AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+        //AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
     }
 
 #endif
