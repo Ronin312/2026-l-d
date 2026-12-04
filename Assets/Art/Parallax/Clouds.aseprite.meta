@@ -36,7 +36,7 @@ ScriptedImporter:
     spriteMeshType: 1
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
-    spritePixelsToUnits: 100
+    spritePixelsToUnits: 512
     spriteBorder: {x: 0, y: 0, z: 0, w: 0}
     spriteGenerateFallbackPhysicsShape: 0
     generateCubemap: 6
@@ -103,7 +103,7 @@ ScriptedImporter:
     addShadowCasters: 0
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
-  platformSettingsDirtyTick: 0
+  platformSettingsDirtyTick: 639320070412348300
   singleSpriteImportData:
   - name: 
     originalName: 
@@ -129,7 +129,28 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Clouds
     originalName: 
-    pivot: {x: 0.53846157, y: -0.122994654}
+    pivot: {x: 0.47715735, y: -1.4198474}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 285
+      y: 4
+      width: 197
+      height: 131
+    spriteID: c4c940807a879ef138e07277453707cb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 285, y: 4}
+  - name: Frame_1
+    originalName: 
+    pivot: {x: 0.50915754, y: -0.855615}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -139,7 +160,7 @@ ScriptedImporter:
       y: 4
       width: 273
       height: 187
-    spriteID: c4c940807a879ef138e07277453707cb
+    spriteID: 2a6d5faf9cb55d493bb4b852ede33a97
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -163,22 +184,55 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: Clouds
+    - name: Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 24
-        y: 23
+        x: 162
+        y: 186
+        width: 197
+        height: 131
+      spriteId: c4c940807a879ef138e07277453707cb
+    - name: Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 117
+        y: 160
         width: 273
         height: 187
-      spriteId: c4c940807a879ef138e07277453707cb
+      spriteId: 2a6d5faf9cb55d493bb4b852ede33a97
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
     parentIndex: -1
   tileSets: []
-  platformSettings: []
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   previousTextureSize: {x: 512, y: 256}
-  canvasSize: {x: 342, y: 238}
+  canvasSize: {x: 512, y: 512}
