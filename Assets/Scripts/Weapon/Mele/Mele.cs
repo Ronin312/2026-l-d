@@ -1,3 +1,4 @@
+using Environment;
 using FrostGame.Health;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,10 @@ namespace FrostGame.Weapon
         [SerializeField] private float swordRange = 1.2f;
         [SerializeField] private float swordRadius = 0.8f;
         [SerializeField] private LayerMask enemyMask;
+        [SerializeField] private LayerMask destructibleMask;
+        
+        [Header("Environment Clearing")] 
+        [SerializeField] private TerrainClearing terrainClearing; // Clears snow &amp; grass tilemaps
 
         [Header("Efekt cięcia")]
         [SerializeField] private RuntimeAnimatorController slashAnimator;
@@ -22,6 +27,9 @@ namespace FrostGame.Weapon
         {
             cam = Camera.main;
             controller.OnAttack2Changed += OnAttack;
+            
+            if(terrainClearing == null)
+                terrainClearing = FindObjectOfType<TerrainClearing>();
         }
 
         private Vector2 AimDirection()
@@ -51,9 +59,15 @@ namespace FrostGame.Weapon
 
             bool mirrorRight = dir.x > 0f;
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + slashAngleOffset;
-            SlashEffect.Spawn(center, swordRadius, new Color(1f, 1f, 1f, 0.55f), slashAnimator, angle, slashDuration, mirrorRight);
+            SlashEffect.Spawn(center, swordRadius, new Color(1f, 1f, 1f, 0.55f), slashAnimator, angle, slashDuration,
+                mirrorRight);
 
-            var hits = Physics2D.OverlapCircleAll(center, swordRadius, enemyMask);
+            if (terrainClearing != null)
+                terrainClearing.ClearTerrainAt(center, swordRadius);
+
+            LayerMask combinedMask = enemyMask | destructibleMask;
+
+            var hits = Physics2D.OverlapCircleAll(center, swordRadius, combinedMask);
             foreach (var hit in hits)
             {
                 if (hit.TryGetComponent<IDamageable>(out IDamageable health))

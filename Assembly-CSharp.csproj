@@ -72,9 +72,11 @@
     <Compile Include="Assets\Scripts\Skills\Skill.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\BurrowMole.cs" />
     <Compile Include="Assets\Scripts\InteractableObjects\InteractableObiect.cs" />
+    <Compile Include="Assets\Scripts\Environment\TerrainClearing.cs" />
     <Compile Include="Assets\TileGen\TileGenGuide.cs" />
     <Compile Include="Assets\Scripts\Skills\ShieldSkill.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\EnemyAnimations\PixelSheetAnimator.cs" />
+    <Compile Include="Assets\Scripts\Parallax\CloudScroller.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\EchoPhantom.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerInteract.cs" />
     <Compile Include="Assets\Scripts\Skills\InvisibleSkill.cs" />
@@ -113,8 +115,10 @@
     <Compile Include="Assets\Scripts\Enemies\FromCladue\Scriptable\EchoPhantomEnemyData.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerExit.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerMove.cs" />
+    <Compile Include="Assets\Scripts\GrassProp.cs" />
     <Compile Include="Assets\Scripts\Skills\SkillActivator.cs" />
     <Compile Include="Assets\Scripts\UI\HealthShowUI.cs" />
+    <Compile Include="Assets\Scripts\DepthSorter.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerMoveWithDash.cs" />
     <Compile Include="Assets\Scripts\Skills\SkillWithSecondTimer.cs" />
     <Compile Include="Assets\Scripts\Rebind\SimpleRebindButton.cs" />
