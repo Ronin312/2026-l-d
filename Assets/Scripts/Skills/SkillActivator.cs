@@ -3,6 +3,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Linq;
 
 namespace FrostGame.Skills
 {
@@ -30,7 +31,9 @@ namespace FrostGame.Skills
             
             if(takeSkillsFromParent)
             {
-                skill = GetComponentsInParent<Skill>();
+                skill = GetComponentsInParent<Skill>()
+                    .Where(c => c.enabled)
+                    .ToArray();
             }   
 
             ChangeSkil(0);

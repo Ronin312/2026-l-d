@@ -13,11 +13,19 @@ namespace FrostGame.UI
         [SerializeField] MonoBehaviour[] monoToDisactivate;
         [SerializeField] GameObject[] gobToDisactivate;
 
+        [SerializeField] private GameObject[] panelToActivate;
+
         private void Awake()
         {
             pc.OnStockAction += Pc_OnStockAction;
             backBtn.onClick.AddListener(Pc_OnStockAction);
             Pc_OnStockAction();
+
+            foreach (GameObject panel in panelToActivate)
+            {
+                panel.SetActive(true);
+            }
+            //panelToActivate.SetActive(true);
         }
 
         private void Pc_OnStockAction()
