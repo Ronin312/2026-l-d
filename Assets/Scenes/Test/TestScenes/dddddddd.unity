@@ -16458,14 +16458,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 723728358747318423, guid: bc55181b134c8934caf18b88b857239e, type: 3}
-      propertyPath: m_FlipX
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 802149045254895965, guid: bc55181b134c8934caf18b88b857239e, type: 3}
-      propertyPath: m_FlipX
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5990941162717709451, guid: bc55181b134c8934caf18b88b857239e, type: 3}
       propertyPath: m_Name
       value: EnergyArcher
@@ -16509,22 +16501,6 @@ PrefabInstance:
     - target: {fileID: 6687383726452451760, guid: bc55181b134c8934caf18b88b857239e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7249303389934371409, guid: bc55181b134c8934caf18b88b857239e, type: 3}
-      propertyPath: m_FlipX
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7398970868446704853, guid: bc55181b134c8934caf18b88b857239e, type: 3}
-      propertyPath: useFlipx
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7398970868446704853, guid: bc55181b134c8934caf18b88b857239e, type: 3}
-      propertyPath: correctSpriteDirection
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7946871593711375049, guid: bc55181b134c8934caf18b88b857239e, type: 3}
-      propertyPath: m_FlipX
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
