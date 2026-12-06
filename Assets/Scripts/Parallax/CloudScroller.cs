@@ -7,17 +7,20 @@ public class CloudScroller : MonoBehaviour
     public float minSpeed = 1.0f;
     public float maxSpeed = 2.5f;
 
-    [Header("Vertical Spawn Margin (in world units)")]
+    [Header("Vertical Spawn")]
+    public bool randomYLevel = true;
     public float verticalPadding = 0.5f;
 
     private SpriteRenderer _renderer;
     private Camera _cam;
     private float _currentSpeed;
+    private float _startY;
 
     void Awake()
     {
         _renderer = GetComponent<SpriteRenderer>();
         _cam = Camera.main;
+        _startY = transform.position.y;
     }
 
     void Start()
@@ -40,14 +43,19 @@ public class CloudScroller : MonoBehaviour
             float halfHeight = _renderer.bounds.extents.y;
 
             float spawnX = maxX + halfWidth;
-            float minSpawnY = minY + halfHeight + verticalPadding;
-            float maxSpawnY = maxY - halfHeight - verticalPadding;
+            float spawnY = _startY;
 
-            float randomY = minSpawnY <= maxSpawnY
-                ? Random.Range(minSpawnY, maxSpawnY)
-                : Random.Range(minY, maxY);
+            if (randomYLevel)
+            {
+                float minSpawnY = minY + halfHeight + verticalPadding;
+                float maxSpawnY = maxY - halfHeight - verticalPadding;
 
-            transform.position = new Vector3(spawnX, randomY, transform.position.z);
+                spawnY = minSpawnY <= maxSpawnY
+                    ? Random.Range(minSpawnY, maxSpawnY)
+                    : Random.Range(minY, maxY);
+            }
+
+            transform.position = new Vector3(spawnX, spawnY, transform.position.z);
             _currentSpeed = Random.Range(minSpeed, maxSpeed);
         }
     }
@@ -62,11 +70,16 @@ public class CloudScroller : MonoBehaviour
 
         float minXSpawn = minX + halfWidth;
         float maxXSpawn = maxX - halfWidth;
-        float minYSpawn = minY + halfHeight + verticalPadding;
-        float maxYSpawn = maxY - halfHeight - verticalPadding;
 
         float x = minXSpawn <= maxXSpawn ? Random.Range(minXSpawn, maxXSpawn) : _cam.transform.position.x;
-        float y = minYSpawn <= maxYSpawn ? Random.Range(minYSpawn, maxYSpawn) : _cam.transform.position.y;
+        float y = _startY;
+
+        if (randomYLevel)
+        {
+            float minYSpawn = minY + halfHeight + verticalPadding;
+            float maxYSpawn = maxY - halfHeight - verticalPadding;
+            y = minYSpawn <= maxYSpawn ? Random.Range(minYSpawn, maxYSpawn) : _cam.transform.position.y;
+        }
 
         transform.position = new Vector3(x, y, transform.position.z);
         _currentSpeed = Random.Range(minSpeed, maxSpeed);

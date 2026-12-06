@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 92890eceb82c699f0b88f87406a44e52
+guid: 9ecf46c062f4b4ea6882de43f062f2e1
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -127,9 +127,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: GoliathBodyParts
+  - name: Skylands_Parallax_Evening_Sheet
     originalName: 
-    pivot: {x: 2.8292682, y: -0.03314917}
+    pivot: {x: 0.50914633, y: -0.33333334}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,9 +137,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 41
-      height: 362
-    spriteID: d25c21ba6413b2b33b44f9b71f43254d
+      width: 984
+      height: 57
+    spriteID: 14cc651604ccb2817a6052c01da4e480
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,25 +153,25 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 203691716
+      value0: 4044625572
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: GoliathBodyParts
+    name: Skylands_Parallax_Evening_Sheet
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: GoliathBodyParts
+    - name: Skylands_Parallax_Evening_Sheet
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 12
-        y: 12
-        width: 41
-        height: 362
-      spriteId: d25c21ba6413b2b33b44f9b71f43254d
+        x: 11
+        y: 19
+        width: 984
+        height: 57
+      spriteId: 14cc651604ccb2817a6052c01da4e480
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -180,5 +180,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 64, y: 512}
-  canvasSize: {x: 256, y: 384}
+  previousTextureSize: {x: 1024, y: 128}
+  canvasSize: {x: 1024, y: 96}
