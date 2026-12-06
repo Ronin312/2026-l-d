@@ -74,7 +74,6 @@
     <Compile Include="Assets\Scripts\Skills\Skill.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\BurrowMole.cs" />
     <Compile Include="Assets\Scripts\InteractableObjects\InteractableObiect.cs" />
-    <Compile Include="Assets\TileGen\TileGenGuide.cs" />
     <Compile Include="Assets\Scripts\Skills\ShieldSkill.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\EnemyAnimations\PixelSheetAnimator.cs" />
     <Compile Include="Assets\Scripts\Parallax\CloudScroller.cs" />
@@ -98,7 +97,6 @@
     <Compile Include="Assets\Scripts\PlayerStuf\CheckAttackScript.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\SwarmSpider.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerControl.cs" />
-    <Compile Include="Assets\TileGen\TileGen.cs" />
     <Compile Include="Assets\Scripts\Skills\Dash\DashSkillWallWalker.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\EnemyBase.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\CameraFollowTarget.cs" />
@@ -148,7 +146,6 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SpaceWarp.shader" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
-    <None Include="Assets\TileGen\Resources\ExportTilemap\Blank File.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD SpaceWarp.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />

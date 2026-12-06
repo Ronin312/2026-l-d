@@ -16,7 +16,7 @@ namespace FrostGame.Enemies
         [SerializeField] protected EnemyData data;
 
         protected Rigidbody2D rb;
-        protected SpriteRenderer sprite;
+        protected SpriteRenderer[] sprite;
         public static Transform target;
         public static bool targetSet = false;
         protected int currentHealth;
@@ -43,7 +43,7 @@ namespace FrostGame.Enemies
         protected virtual void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
-            sprite = GetComponentInChildren<SpriteRenderer>();
+            sprite = GetComponentsInChildren<SpriteRenderer>();
             rb.gravityScale = 0f;
             rb.freezeRotation = true;
             currentHealth = data.maxHealth;
@@ -121,19 +121,34 @@ namespace FrostGame.Enemies
         protected void SetTint(Color color)
         {
             tint = color;
-            if (sprite != null) sprite.color = color;
+            if (sprite.Length != 0)
+            {
+                for(int i = 0; i < sprite.Length; i++)
+                {
+                    sprite[i].color = color;
+                }
+            }
         }
 
         protected void Flash()
         {
-            if (sprite != null && gameObject.activeInHierarchy) StartCoroutine(FlashRoutine());
+            if (sprite.Length != 0 && gameObject.activeInHierarchy) StartCoroutine(FlashRoutine());
         }
 
         IEnumerator FlashRoutine()
         {
-            sprite.color = Color.red;
+            for(int i = 0; i < sprite.Length; i++)
+            {
+                sprite[i].color = Color.red;
+            }
             yield return new WaitForSeconds(0.08f);
-            if (sprite != null) sprite.color = tint;
+            if (sprite.Length != 0)
+            {
+                for(int i = 0; i < sprite.Length; i++)
+                {
+                    sprite[i].color = tint;
+                }
+            }
         }
 
         void OnCollisionStay2D(Collision2D collision)

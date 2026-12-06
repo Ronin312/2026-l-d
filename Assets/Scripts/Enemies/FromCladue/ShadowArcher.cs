@@ -25,6 +25,8 @@ namespace FrostGame.Enemies
         [SerializeField] float sprintSpeed = 10f;
         [SerializeField] float stunDuration = 2f;
 
+        [SerializeField] bool correctSpriteDirection = true;
+        [SerializeField] bool useFlipx = true;
         HidingSpot currentSpot;
         float nextShotTime;
         bool isAiming;
@@ -47,11 +49,31 @@ namespace FrostGame.Enemies
             }
         }
         
+        private void FlipArcher()
+        {
+            if (useFlipx)
+                for (int i = 0; i < sprite.Length; i++)
+                {
+                    if (correctSpriteDirection)
+                        sprite[i].flipX = DirectionToTarget.x <= 0;
+                    else
+                        sprite[i].flipX = DirectionToTarget.x >= 0;
+                }
+            else
+            {
+                if (correctSpriteDirection)
+                    sprite[0].transform.parent.localScale = new Vector3(DirectionToTarget.x <= 0 ? 1 : -1, 1, 1);
+                else
+                    sprite[0].transform.parent.localScale = new Vector3(DirectionToTarget.x >= 0 ? 1 : -1, 1, 1);
+            }
+        }
+
         protected override void Tick()
         {
             if (target != null)
-                sprite.flipX = DirectionToTarget.x <= 0;
-            
+            FlipArcher();
+
+
             if (currentSpot != null && (currentSpot.IsDestroyed || !currentSpot.gameObject.activeInHierarchy)) 
                 OnCoverLost();
             
@@ -63,8 +85,10 @@ namespace FrostGame.Enemies
                 anim.Play("Move"); 
                 Vector2 dir = ((Vector2)targetCoverSpot.transform.position - (Vector2)transform.position).normalized; 
                 Move(dir, sprintSpeed); // Check if we arrived at the spot
-                sprite.flipX = dir.x <= 0;
                 
+               FlipArcher();
+
+
                 if (Vector2.Distance(transform.position, targetCoverSpot.transform.position) <= 0.5f)
                 {
                     EnterCover(targetCoverSpot);
@@ -92,11 +116,11 @@ namespace FrostGame.Enemies
             //If in cover, stay hidden; if no cover exists, stand still and play normal animations
             if (currentSpot != null)
             {
-                if (sprite.enabled && !isAiming) SetVisibility(false);
+                if (sprite[0].enabled && !isAiming) SetVisibility(false);
             }
             else
             {
-                if (!sprite.enabled) SetVisibility(true);
+                if (!sprite[0].enabled) SetVisibility(true);
                 if (!isAiming) anim.Play("Idle");
             }
 
@@ -129,7 +153,7 @@ namespace FrostGame.Enemies
             if (aimLine != null) aimLine.enabled = true;
             if (currentSpot == null)
             {
-                anim.Play("Attack");
+                anim.Play(attackAnimName);
             }
             Vector2 lockedDir = DirectionToTarget;
             float t = 0f;
@@ -149,7 +173,7 @@ namespace FrostGame.Enemies
                 {
                     // Brief reveal
                     SetVisibility(true);
-                    anim.Play("Attack");
+                    anim.Play(attackAnimName);
                 }
                 if (aimLine != null)
                 {
@@ -214,7 +238,7 @@ namespace FrostGame.Enemies
                 currentSpot = null;
             }
             
-            anim.Play("Hurt");
+            //anim.Play("Hurt");
             yield return new WaitForSeconds(stunDuration);
 
             isStunned = false;
@@ -269,7 +293,11 @@ namespace FrostGame.Enemies
         
         void SetVisibility(bool isVisible)
         {
-            if (sprite != null) sprite.enabled = isVisible;
+            if (sprite.Length != 0) 
+                for (int i = 0; i < sprite.Length; i++)
+                {
+                    sprite[i].enabled = isVisible;
+                }
         }
 
         protected override void Die()

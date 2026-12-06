@@ -113,7 +113,11 @@ namespace FrostGame.Enemies
 
         void SetSurfaced(bool surfaced)
         {
-            if (sprite != null) sprite.enabled = surfaced;
+            if (sprite.Length != 0) 
+                for(int i = 0; i < sprite.Length; i++)
+                {
+                    sprite[i].enabled = surfaced;
+                }
             if (bodyCollider != null) bodyCollider.enabled = surfaced;
             if (moundEffect != null) moundEffect.SetActive(!surfaced);
         }
