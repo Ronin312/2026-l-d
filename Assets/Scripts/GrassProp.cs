@@ -1,50 +1,92 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class GrassProp : MonoBehaviour
 {
-    public enum GrassVariant
-    {
-        Variant1 = 0,
-        Variant2 = 1,
-        Variant3 = 2
-    }
+    readonly Dictionary<Collider2D, Vector2> _lastPos = new Dictionary<Collider2D, Vector2>();
+    public enum GrassVariant { Variant1 = 0, Variant2 = 1, Variant3 = 2 }
 
     [Header("Static Sprite Variants (3)")]
     public Sprite[] variantSprites = new Sprite[3];
     public GrassVariant variant = GrassVariant.Variant1;
 
-    [Header("Animated Tall Grass (Separate Asset)")]
-    [Tooltip("If true, switches to the tall-grass animation when an enemy is behind this grass.")]
-    public bool playAnimationWhenEnemyBehind = false;
+    [SerializeField] float feetInset = 0f;
+    Collider2D _grassCol;
 
-    [Tooltip("Animator component on this GameObject (or child). Added automatically if left empty.")]
+    [Header("Walk-Through Rustle")]
+    [SerializeField] LayerMask enemyLayers;
+    [SerializeField] float touchCooldown = 0.6f;
+    [SerializeField] float minMoveSpeed = 0.1f;
+
+    [Header("Rustle Animation")]
     public Animator animator;
-
-    [Tooltip("Animator Controller from your separate animated grass asset.")]
     public RuntimeAnimatorController tallGrassController;
-
-    [Tooltip("Optional bool parameter in the controller. Leave blank to play the state directly.")]
-    public string animatorBoolName = "";
-
-    [Tooltip("State name inside the tall-grass Animator Controller.")]
-    public string rustleStateName = "TallGrassRustle";
-
-    [Tooltip("Tag used to identify enemies entering the grass trigger.")]
-    public string enemyTag = "Enemy";
+    [Tooltip("State name inside the tall-grass controller.")]
+    public string rustleStateName = "TallGrassRustling";
+    [Tooltip("Used if the state length can't be read.")]
+    public float fallbackDuration = 0.5f;
 
     private SpriteRenderer _sr;
     private RuntimeAnimatorController _defaultController;
-    private int _enemiesInRange;
-    private bool _isPlayingRustle;
+    private Coroutine _rustle;
+
+    float _nextTouchTime;
+
+    bool IsWalker(Collider2D c)
+    {
+        return c.CompareTag("Player") || (enemyLayers.value & (1 << c.gameObject.layer)) != 0;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        var rb = other.attachedRigidbody;
+        Debug.Log($"Grass touched by {other.name} | tag={other.tag} | layer={LayerMask.LayerToName(other.gameObject.layer)} | walker={IsWalker(other)} | speed={(rb ? rb.linearVelocity.magnitude : -1f)}", this);
+        TryTouchRustle(other);
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        TryTouchRustle(other);
+    }
+
+    bool IsMoving(Collider2D c)
+    {
+        Vector2 pos = c.transform.position;
+        bool moved = _lastPos.TryGetValue(c, out var last)
+                     && (pos - last).sqrMagnitude > 0.00001f;
+        _lastPos[c] = pos;
+        return moved;
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        _lastPos.Remove(other);
+    }
+
+    void TryTouchRustle(Collider2D other)
+    {
+        if (!IsWalker(other)) return;
+
+        // Feet = bottom centre of the walker's collider
+        Vector2 feet = new Vector2(other.bounds.center.x, other.bounds.min.y + feetInset);
+        if (_grassCol != null && !_grassCol.OverlapPoint(feet)) return;
+
+        bool moving = IsMoving(other);
+        if (!moving) return;
+        if (Time.time < _nextTouchTime) return;
+        if (_rustle != null) return;
+
+        _nextTouchTime = Time.time + touchCooldown;
+        Rustle();
+    }
 
     void Awake()
     {
+        _grassCol = GetComponent<Collider2D>();
         _sr = GetComponent<SpriteRenderer>();
-        if (animator == null)
-        {
-            animator = GetComponent<Animator>();
-        }
+        if (animator == null) animator = GetComponent<Animator>();
         if (animator != null)
         {
             _defaultController = animator.runtimeAnimatorController;
@@ -57,87 +99,53 @@ public class GrassProp : MonoBehaviour
     {
         if (_sr == null) _sr = GetComponent<SpriteRenderer>();
         if (variantSprites != null && variantSprites.Length != 3)
-        {
             System.Array.Resize(ref variantSprites, 3);
-        }
-        if (!_isPlayingRustle)
-        {
-            ApplyStaticVariant();
-        }
+        if (_rustle == null) ApplyStaticVariant();
     }
 
     public void ApplyStaticVariant()
     {
         if (_sr == null || variantSprites == null || variantSprites.Length == 0) return;
-
         int index = Mathf.Clamp((int)variant, 0, variantSprites.Length - 1);
-        if (variantSprites[index] != null)
-        {
-            _sr.sprite = variantSprites[index];
-        }
+        if (variantSprites[index] != null) _sr.sprite = variantSprites[index];
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void Rustle()
     {
-        if (!playAnimationWhenEnemyBehind) return;
-        if (!other.CompareTag(enemyTag)) return;
-
-        if (other.transform.position.y >= transform.position.y)
-        {
-            _enemiesInRange++;
-            StartRustleAnimation();
-        }
+        if (animator == null || tallGrassController == null) return;
+        if (_rustle != null) StopCoroutine(_rustle);
+        _rustle = StartCoroutine(RustleRoutine());
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    IEnumerator RustleRoutine()
     {
-        if (!other.CompareTag(enemyTag)) return;
-
-        _enemiesInRange = Mathf.Max(0, _enemiesInRange - 1);
-        if (_enemiesInRange == 0)
-        {
-            StopRustleAnimation();
-        }
-    }
-
-    private void StartRustleAnimation()
-    {
-        if (tallGrassController == null) return;
-
-        if (animator == null)
-        {
-            animator = gameObject.AddComponent<Animator>();
-        }
-
-        _isPlayingRustle = true;
         animator.enabled = true;
         animator.runtimeAnimatorController = tallGrassController;
+        animator.Rebind();
+        yield return null;                      // let the controller initialise
+        animator.Play(rustleStateName, 0, 0f);
 
-        if (!string.IsNullOrEmpty(animatorBoolName))
-        {
-            animator.SetBool(animatorBoolName, true);
-        }
+        yield return null;
+        float length = animator.GetCurrentAnimatorStateInfo(0).length;
+        yield return new WaitForSeconds(length > 0f ? length : fallbackDuration);
 
-        if (!string.IsNullOrEmpty(rustleStateName))
-        {
-            animator.Play(rustleStateName, 0, 0f);
-        }
+        StopRustle();
     }
 
-    private void StopRustleAnimation()
+    public void StopRustle()
     {
-        _isPlayingRustle = false;
-
+        if (_rustle != null) { StopCoroutine(_rustle); _rustle = null; }
         if (animator != null)
         {
-            if (!string.IsNullOrEmpty(animatorBoolName))
-            {
-                animator.SetBool(animatorBoolName, false);
-            }
             animator.runtimeAnimatorController = _defaultController;
             animator.enabled = false;
         }
-
         ApplyStaticVariant();
     }
+
+    void OnDisable()
+    {
+        StopRustle();
+    }
+
 }

@@ -261,12 +261,13 @@ namespace FrostGame.Enemies
 
         void EnterCover(HidingSpot spot)
         {
-            currentSpot = spot; 
-            targetCoverSpot = null; 
-            isRelocating = false; 
+            currentSpot = spot;
+            targetCoverSpot = null;
+            isRelocating = false;
+            spot.SetOccupied(true, transform);
             SetVisibility(false);
         }
-        
+                
         void SetVisibility(bool isVisible)
         {
             if (sprite != null) sprite.enabled = isVisible;
@@ -275,12 +276,17 @@ namespace FrostGame.Enemies
         protected override void Die()
         {
             CancelAim();
+            if (targetCoverSpot != null)
+            {
+                targetCoverSpot.SetOccupied(false);
+                targetCoverSpot = null;
+            }
             if (currentSpot != null)
             {
-                currentSpot.SetOccupied(false); 
+                currentSpot.SetOccupied(false);
                 currentSpot = null;
-            } 
-            SetVisibility(true); 
+            }
+            SetVisibility(true);
             base.Die();
         }
 
