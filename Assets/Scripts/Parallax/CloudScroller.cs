@@ -14,13 +14,14 @@ public class CloudScroller : MonoBehaviour
     private SpriteRenderer _renderer;
     private Camera _cam;
     private float _currentSpeed;
-    private float _startY;
+    //private float _startY;
+ 
 
     void Awake()
     {
         _renderer = GetComponent<SpriteRenderer>();
         _cam = Camera.main;
-        _startY = transform.position.y;
+        // _startY = transform.position.y;
     }
 
     void Start()
@@ -43,7 +44,7 @@ public class CloudScroller : MonoBehaviour
             float halfHeight = _renderer.bounds.extents.y;
 
             float spawnX = maxX + halfWidth;
-            float spawnY = _startY;
+            float spawnY = transform.position.y;
 
             if (randomYLevel)
             {
@@ -72,7 +73,7 @@ public class CloudScroller : MonoBehaviour
         float maxXSpawn = maxX - halfWidth;
 
         float x = minXSpawn <= maxXSpawn ? Random.Range(minXSpawn, maxXSpawn) : _cam.transform.position.x;
-        float y = _startY;
+        float y = transform.position.y;
 
         if (randomYLevel)
         {
