@@ -775,7 +775,7 @@ GameObject:
   - component: {fileID: 7068709101409970734}
   - component: {fileID: 6254147011083640998}
   m_Layer: 7
-  m_Name: PlayerSideAnimation
+  m_Name: TestedPlayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
