@@ -120,19 +120,19 @@ TextureImporter:
       name: GoliathBodyParts_64x64_0
       rect:
         serializedVersion: 2
-        x: 22
-        y: 363
-        width: 17
-        height: 12
+        x: 23
+        y: 364
+        width: 15
+        height: 10
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 37636e078f5605000800000000000000
+      spriteID: a9b8a9c15fcf5901289315818cb620bf
       internalID: 22630115857282675
       vertices: []
       indices: 
@@ -142,19 +142,19 @@ TextureImporter:
       name: GoliathBodyParts_64x64_1
       rect:
         serializedVersion: 2
-        x: 42
-        y: 278
-        width: 12
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 43
+        y: 279
+        width: 10
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c1e895495e191d440800000000000000
+      spriteID: 969ec0339a9c1cc8a9a6bcd100e1f75f
       internalID: 4958905079934062108
       vertices: []
       indices: 
@@ -164,19 +164,19 @@ TextureImporter:
       name: GoliathBodyParts_64x64_2
       rect:
         serializedVersion: 2
-        x: 18
-        y: 218
-        width: 32
-        height: 22
+        x: 19
+        y: 219
+        width: 30
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 926d492563fe9d830800000000000000
+      spriteID: 766ec61a26ff2632ea8ddb567454f386
       internalID: 4096568352662935081
       vertices: []
       indices: 
@@ -186,19 +186,19 @@ TextureImporter:
       name: GoliathBodyParts_64x64_3
       rect:
         serializedVersion: 2
-        x: 11
-        y: 149
-        width: 12
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 12
+        y: 150
+        width: 10
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 854f84b639be30550800000000000000
+      spriteID: 9f9c6aea0aaab0a97ab6af112a10d738
       internalID: 6125998936546669656
       vertices: []
       indices: 
@@ -208,19 +208,19 @@ TextureImporter:
       name: GoliathBodyParts_64x64_4
       rect:
         serializedVersion: 2
-        x: 19
-        y: 75
-        width: 14
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 20
+        y: 76
+        width: 12
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5510518dcb6025040800000000000000
+      spriteID: 539fc0b1e5e059cd8b1e0fe15538be57
       internalID: 4634774374666535253
       vertices: []
       indices: 
@@ -230,19 +230,19 @@ TextureImporter:
       name: GoliathBodyParts_64x64_5
       rect:
         serializedVersion: 2
-        x: 33
-        y: 11
-        width: 14
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 34
+        y: 12
+        width: 12
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2e30ec1a8d9f65060800000000000000
+      spriteID: c891259060101cd77a6d1a4ed40197dc
       internalID: 6942010584461083618
       vertices: []
       indices: 
@@ -252,7 +252,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c2021adc8b5b85f529443bc693bba78b
     internalID: 0
     vertices: []
     indices: 
@@ -260,7 +260,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       GoliathBodyParts_64x64_0: 22630115857282675
       GoliathBodyParts_64x64_1: 4958905079934062108
