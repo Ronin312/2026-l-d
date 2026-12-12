@@ -42,11 +42,11 @@ namespace FrostGame.Enemies
             if (aimLine != null) aimLine.enabled = false;
             if (firePoint == null) firePoint = transform;
 
-            // Auto-gather spots in the scene if list is empty
-            if (hidingSpots.Count == 0)
-            {
+            hidingSpots.Clear();
+            if(assignedIsland != null)
+                hidingSpots.AddRange(assignedIsland.HidingSpots);
+            else if(IslandZone.AllZones.Count == 0)
                 hidingSpots.AddRange(FindObjectsOfType<HidingSpot>());
-            }
         }
         
         private void FlipArcher()
@@ -70,8 +70,8 @@ namespace FrostGame.Enemies
 
         protected override void Tick()
         {
-            if (target != null)
-            FlipArcher();
+            if (target != null && IsTargetOnSameIsland())
+                FlipArcher();
 
 
             if (currentSpot != null && (currentSpot.IsDestroyed || !currentSpot.gameObject.activeInHierarchy)) 
@@ -125,7 +125,7 @@ namespace FrostGame.Enemies
             }
 
             //Shooting
-            if (target != null && DistanceToTarget <= data.detectionRange && !isAiming && Time.time >= nextShotTime && HasLineOfSight())
+            if (target != null && IsTargetOnSameIsland() && DistanceToTarget <= data.detectionRange && !isAiming && Time.time >= nextShotTime && HasLineOfSight())
             {
                 aimRoutine = StartCoroutine(AimAndShoot());
             }
@@ -253,7 +253,8 @@ namespace FrostGame.Enemies
             {
                 if (spot == null || !spot.gameObject.activeInHierarchy || spot.IsOccupied || spot.IsDestroyed)
                     continue;
-                
+                if(assignedIsland !=null && !assignedIsland.ContainsPosition(spot.transform.position))
+                    continue;
                 float score;
                 if (target != null)
                 {

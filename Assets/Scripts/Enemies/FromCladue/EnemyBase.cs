@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using FrostGame.Health;
 using UnityEditor;
+using FrostGame.Environment;
 
 namespace FrostGame.Enemies
 {
@@ -15,6 +16,9 @@ namespace FrostGame.Enemies
     {
         [SerializeField] protected EnemyData data;
 
+        [Header("Island Isolation")] [SerializeField] protected bool requirePlayerOnSameIsland = true;
+        [SerializeField] protected IslandZone assignedIsland;
+        
         protected Rigidbody2D rb;
         protected SpriteRenderer[] sprite;
         public static Transform target;
@@ -51,6 +55,9 @@ namespace FrostGame.Enemies
 
         protected virtual void Start()
         {
+            if(assignedIsland == null)
+                assignedIsland = IslandZone.FindZoneAt(transform.position);
+            
             if (target == null && !targetSet)
             {
                 var player = GameObject.FindGameObjectWithTag("Player");
@@ -64,6 +71,12 @@ namespace FrostGame.Enemies
             offset2d = offset;
         }
 
+        protected bool IsTargetOnSameIsland()
+        {
+            if (!requirePlayerOnSameIsland||assignedIsland == null) return true;
+            return target != null && assignedIsland.ContainsPosition(target.position);
+        }
+        
         void Update()
         {
             if (isDead) return;
@@ -74,7 +87,11 @@ namespace FrostGame.Enemies
         void FixedUpdate()
         {
             if (isDead || desiredVelocity == Vector2.zero) return;
-            rb.MovePosition(rb.position + desiredVelocity * Time.fixedDeltaTime);
+
+            Vector2 nextPos = rb.position + desiredVelocity * Time.fixedDeltaTime;
+            if(assignedIsland != null && !assignedIsland.ContainsPosition(nextPos))
+                nextPos = assignedIsland.ClampPosition(nextPos);
+            rb.MovePosition(nextPos);
         }
 
         /// <summary>Logika wroga, wywoływana co klatkę. Ruch zleca się przez Move().</summary>

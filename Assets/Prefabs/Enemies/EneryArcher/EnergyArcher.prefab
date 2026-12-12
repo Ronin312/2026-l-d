@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 57438439
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2108661893, guid: 644bb09033aac0fbbbb960a6265393f9, type: 3}
@@ -170,7 +170,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 57438439
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -696563908, guid: 644bb09033aac0fbbbb960a6265393f9, type: 3}
@@ -262,7 +262,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 57438439
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2082303306, guid: 644bb09033aac0fbbbb960a6265393f9, type: 3}
@@ -322,7 +322,7 @@ SortingGroup:
   m_GameObject: {fileID: 5721747601399986906}
   m_Enabled: 1
   m_SortingLayerID: 57438439
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -426,7 +426,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 57438439
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2137565992, guid: 644bb09033aac0fbbbb960a6265393f9, type: 3}
@@ -469,7 +469,7 @@ Transform:
   m_GameObject: {fileID: 5990941162717709451}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -30.579224, y: -6.3789105, z: 0}
+  m_LocalPosition: {x: -0.01, y: -0.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -552,6 +552,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrostGame.Enemies.ShadowArcher
   data: {fileID: 11400000, guid: e62a99a4788735d44a8ec73a205172f9, type: 2}
+  requirePlayerOnSameIsland: 1
+  assignedIsland: {fileID: 0}
   destroyDelay: 2
   anim: {fileID: 6457141431658258192}
   idleAnimName: Idle
