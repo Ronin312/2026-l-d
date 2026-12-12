@@ -59,7 +59,7 @@ namespace FrostGame.Environment
             return zoneCollider.ClosestPoint(worldPosition);
         }
 
-        void OnDrawGizmo()
+        void OnDrawGizmos()
         {
             var col = GetComponent<Collider2D>();
             if (col == null) return;
