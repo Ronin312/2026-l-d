@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1292392964, guid: 7f544d78926ae8a4e92603492aae8ede, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 320dfe4aa971f9d4a91c354fff122a0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrostGame.Environment.HidingSpot
-  spotAnimator: {fileID: 0}
+  spotAnimator: {fileID: 8926812109087446212}
   minRustleInterval: 2.5
   maxRustleInterval: 4.5
   health: 1

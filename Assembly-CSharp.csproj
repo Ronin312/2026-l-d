@@ -113,6 +113,7 @@
     <Compile Include="Assets\Scripts\Enemies\FromCladue\ChainHook.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\RuneShaman.cs" />
     <Compile Include="Assets\Scripts\Health\Health.cs" />
+    <Compile Include="Assets\Scripts\Environment\IslandZoneGenerator.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\Scriptable\EchoPhantomEnemyData.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerExit.cs" />
     <Compile Include="Assets\Scripts\PlayerStuf\PlayerMove.cs" />
