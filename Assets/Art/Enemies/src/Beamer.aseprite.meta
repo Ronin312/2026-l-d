@@ -181,4 +181,4 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   previousTextureSize: {x: 32, y: 128}
-  canvasSize: {x: 128, y: 128}
+  canvasSize: {x: 32, y: 128}
