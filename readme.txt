@@ -77,3 +77,11 @@ On the Player's weapon component:
   * Select the **GameObject Brush** / **Prefab Brush** in the Tile Palette.
   * Assign the `TallGrass` prefab to the brush.
   * Paint clumps across the islands onto the grid, or drag prefabs directly into `Foliage_Props`.
+
+## 7. Tilemap shape and size for all kinds of functions
+Any tilemap you want to get the shape and size of for any possible reason. You just add 4 things:
+  Tilemap Collider 2D (Set Composite Operation to Merge), 
+  Rigidbody 2D(set Body type to Static), 
+  Composite Collider 2D (tick Is Trigger, put Geometry Type as Polygons), 
+  Island Zone Generator (add the Composite Collider 2D you just made by dragging it into the Source Composite and for the Parent For Islands its best to create another empty GameObject in the Hierarchy and add that in, else it will still work but the zones will be created under the tilemap layer you chose instead). 
+Et voila
