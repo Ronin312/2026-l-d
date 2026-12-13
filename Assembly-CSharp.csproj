@@ -88,6 +88,7 @@
     <Compile Include="Assets\Scripts\Enemies\FromCladue\StoneGuardian.cs" />
     <Compile Include="Assets\Scripts\Weapon\Weapon.cs" />
     <Compile Include="Assets\Scripts\Weapon\Effects\SlashEffect.cs" />
+    <Compile Include="Assets\Scripts\Environment\IslandEncounter.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\PlayerHealth.cs" />
     <Compile Include="Assets\Scripts\Skills\RapidFireSkill.cs" />
     <Compile Include="Assets\Scripts\Health\IDamageable.cs" />
@@ -126,8 +127,8 @@
     <Compile Include="Assets\Scripts\Rebind\SimpleRebindButton.cs" />
     <Compile Include="Assets\Scripts\Enemies\FromCladue\Scriptable\BurrowMoleEnemyData.cs" />
     <Compile Include="Assets\Scripts\Environment\HidingSpot.cs" />
-    <Compile Include="Assets\Scripts\Enemies\FromCladue\Scriptable\ShadowArcherEnemyData.cs" />
     <Compile Include="Assets\Scripts\Environment\IslandZone.cs" />
+    <Compile Include="Assets\Scripts\Enemies\FromCladue\Scriptable\ShadowArcherEnemyData.cs" />
     <Compile Include="Assets\Scripts\Weapon\Mele\Mele.cs" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />

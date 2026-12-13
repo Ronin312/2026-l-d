@@ -25,7 +25,8 @@ namespace FrostGame.Enemies
         public static bool targetSet = false;
         protected int currentHealth;
         protected bool isDead;
-
+        protected bool isSpawning;
+        
         Vector2 desiredVelocity;
         float nextContactTime;
         Color tint = Color.white;
@@ -79,14 +80,14 @@ namespace FrostGame.Enemies
         
         void Update()
         {
-            if (isDead) return;
+            if (isDead||isSpawning) return;
             desiredVelocity = Vector2.zero;
             Tick();
         }
 
         void FixedUpdate()
         {
-            if (isDead || desiredVelocity == Vector2.zero) return;
+            if (isDead || isSpawning || desiredVelocity == Vector2.zero) return;
 
             Vector2 nextPos = rb.position + desiredVelocity * Time.fixedDeltaTime;
             if(assignedIsland != null && !assignedIsland.ContainsPosition(nextPos))
@@ -115,7 +116,7 @@ namespace FrostGame.Enemies
 
         public virtual void TakeDamage(int amount)
         {
-            if (isDead) return;
+            if (isDead || isSpawning) return;
             if (TryAbsorb()) return;
             currentHealth -= amount;
             Flash();
@@ -130,6 +131,16 @@ namespace FrostGame.Enemies
             DestroyOb();
         }
 
+        public void SetAssignedIsland(IslandZone island)
+        {
+            assignedIsland = island;
+        }
+
+        public virtual void BeginSpawn()
+        {
+            isSpawning = false;
+        }
+        
         private void  DestroyOb()
         {
             Destroy(gameObject, destroyDelay);
@@ -170,7 +181,7 @@ namespace FrostGame.Enemies
 
         void OnCollisionStay2D(Collision2D collision)
         {
-            if (isDead || data.contactDamage <= 0 || Time.time < nextContactTime) return;
+            if (isDead || isSpawning || data.contactDamage <= 0 || Time.time < nextContactTime) return;
             if (!collision.collider.CompareTag("Player")) return;
 
             var damageable = collision.collider.GetComponentInParent<IDamageable>();

@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using FrostGame.Environment;
 
-namespace ForstGame.Environment
+namespace FrostGame.Environment
 {
     public class IslandZoneGenerator : MonoBehaviour
     {
