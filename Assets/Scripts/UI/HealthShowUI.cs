@@ -18,6 +18,7 @@ namespace FrostGame.UI
         private void HealthChanged(float arg1, float arg2)
         {
             healthImage.fillAmount = arg1 / arg2;
+            //Debug.Log(arg1 / arg2);
         }
     }
 }

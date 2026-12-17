@@ -31,15 +31,15 @@ namespace FrostGame.Enemies
         {
             base.Awake();
             phase = Random.value * Mathf.PI * 2f;
-            if (sprite != null) spriteBaseLocalPos = sprite.transform.localPosition;
+            if (sprite.Length != 0) spriteBaseLocalPos = sprite[0].transform.localPosition;
         }
 
         protected override void Tick()
         {
             // Falowanie sprite'a (tylko gdy sprite jest na obiekcie podrzędnym, żeby nie ruszać korzenia).
-            if (sprite != null && sprite.transform != transform)
+            if (sprite.Length != 0 && sprite[0].transform != transform)
             {
-                sprite.transform.localPosition =
+                sprite[0].transform.localPosition =
                     spriteBaseLocalPos + Vector3.up * Mathf.Sin(Time.time * 4f + phase) * bobAmplitude;
             }
 

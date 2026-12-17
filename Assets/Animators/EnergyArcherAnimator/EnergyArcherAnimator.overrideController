@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: EnergyArcherAnimator
+  m_Controller: {fileID: 9100000, guid: 332ac9e4235944549aa4a3fc4f14a328, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: e5dce3a12e423884fad1bad94b12516b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0d600e2f5657cd6468d853ff056fb521, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 179cb5defa53f7c46b54b27a6688d50a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9bc7c74616814f245affa162511e184f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 301e7f43070366c4eba6af480bd4bfab, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: dc0a46e294f122a43ba69dc953291f3e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 94982cb5b9c97bf4ca44cf59a4512719, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8c8f8307ec2ee6f4ea2b866f0a3db9ca, type: 2}
