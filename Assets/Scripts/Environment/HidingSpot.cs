@@ -1,6 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 using FrostGame.Health;
 
 namespace FrostGame.Environment
@@ -20,113 +20,92 @@ namespace FrostGame.Environment
         [Header("Health / Durability")]
         [SerializeField] int health = 1;
 
-        [Header("Sorting")]
-        [SerializeField] SpriteRenderer spotRenderer;
-
-        public bool IsOccupied { get; private set; }
+        public bool IsOccupied => _occupants.Count > 0;
         public bool IsDestroyed { get; private set; }
-        public Transform Occupant { get; private set; }
+        public IReadOnlyCollection<Transform> Occupants => _occupants;
 
         public event System.Action OnSpotDestroyed;
 
-        Coroutine rustleRoutine;
-        SortingGroup occupantGroup;
-        SpriteRenderer occupantRenderer;
-        int occupantOriginalOrder;
+        private readonly HashSet<Transform> _occupants = new HashSet<Transform>();
+        private readonly List<Transform> _toRemove = new List<Transform>();
+        private Coroutine _rustleRoutine;
 
         void Awake()
         {
             if (spotCollider == null) spotCollider = GetComponent<Collider2D>();
         }
 
+        public bool IsHiding(Transform target)
+        {
+            if (target == null || _occupants.Count == 0) return false;
+            foreach (var occ in _occupants)
+            {
+                if (occ != null && (target == occ || target.IsChildOf(occ) || occ.IsChildOf(target)))
+                    return true;
+            }
+            return false;
+        }
+
         public void SetOccupied(bool occupied, Transform occupant = null)
         {
-            Debug.Log($"{name}: SetOccupied({occupied}, {occupant?.name})", this);
-            if (IsDestroyed) return;
+            if (IsDestroyed || occupant == null) return;
 
             if (occupied)
             {
-                IsOccupied = true;
-                if (occupant != null) HideOccupant(occupant);
-                if (rustleRoutine == null)
-                    rustleRoutine = StartCoroutine(RustleLoop());
+                _occupants.Add(occupant);
+                if (_rustleRoutine == null)
+                    _rustleRoutine = StartCoroutine(RustleLoop());
             }
             else
             {
-                if (occupant != null && Occupant != null && occupant != Occupant)
-                    return;
-
-                IsOccupied = false;
-                RestoreOccupant();
-
-                if (rustleRoutine != null)
+                _occupants.Remove(occupant);
+                if (_occupants.Count == 0 && _rustleRoutine != null)
                 {
-                    StopCoroutine(rustleRoutine);
-                    rustleRoutine = null;
+                    StopCoroutine(_rustleRoutine);
+                    _rustleRoutine = null;
                 }
             }
         }
 
-        bool IsOccupantStillInside()
+        bool IsOccupantStillInside(Transform occ)
         {
-            if (Occupant == null) return true;
-            if (!Occupant.gameObject.activeInHierarchy) return false;
+            if (occ == null || !occ.gameObject.activeInHierarchy) return false;
 
-            if (spotCollider != null && spotCollider.OverlapPoint(Occupant.position))
+            if (spotCollider != null && spotCollider.OverlapPoint(occ.position))
                 return true;
 
-            Vector2 delta = Occupant.position - transform.position;
+            Vector2 delta = occ.position - transform.position;
             return delta.sqrMagnitude <= exitDistance * exitDistance;
         }
 
         void OnTriggerExit2D(Collider2D other)
         {
-            if (!IsOccupied || Occupant == null) return;
+            if (_occupants.Count == 0) return;
 
-            if (other.transform == Occupant
-                || other.transform.IsChildOf(Occupant)
-                || Occupant.IsChildOf(other.transform))
+            _toRemove.Clear();
+            foreach (var occ in _occupants)
             {
-                SetOccupied(false, Occupant);
+                if (occ == null || other.transform == occ || other.transform.IsChildOf(occ) || occ.IsChildOf(other.transform))
+                    _toRemove.Add(occ);
             }
+
+            foreach (var occ in _toRemove)
+                SetOccupied(false, occ);
         }
 
         void Update()
         {
-            if (!IsOccupied || IsDestroyed) return;
+            if (_occupants.Count == 0 || IsDestroyed) return;
 
-            //Debug.Log($"{name}: occupant={Occupant?.name} inside={IsOccupantStillInside()}", this);
-
-            if (!IsOccupantStillInside())
-                SetOccupied(false, Occupant);
-        }
-
-        void HideOccupant(Transform occupant)
-        {
-            Occupant = occupant;
-            occupantGroup = occupant.GetComponentInParent<SortingGroup>();
-            occupantRenderer = occupantGroup == null ? occupant.GetComponentInParent<SpriteRenderer>() : null;
-            if (spotRenderer == null) return;
-
-            if (occupantGroup != null)
+            _toRemove.Clear();
+            foreach (var occ in _occupants)
             {
-                occupantOriginalOrder = occupantGroup.sortingOrder;
-                occupantGroup.sortingOrder = spotRenderer.sortingOrder - 1;
+                if (!IsOccupantStillInside(occ))
+                    _toRemove.Add(occ);
             }
-            else if (occupantRenderer != null)
-            {
-                occupantOriginalOrder = occupantRenderer.sortingOrder;
-                occupantRenderer.sortingOrder = spotRenderer.sortingOrder - 1;
-            }
-        }
 
-        void RestoreOccupant()
-        {
-            if (occupantGroup != null) occupantGroup.sortingOrder = occupantOriginalOrder;
-            else if (occupantRenderer != null) occupantRenderer.sortingOrder = occupantOriginalOrder;
-            occupantGroup = null;
-            occupantRenderer = null;
-            Occupant = null;
+            foreach (var occ in _toRemove)
+                SetOccupied(false, occ);
         }
 
         public void TakeDamage(int damage)
@@ -141,32 +120,31 @@ namespace FrostGame.Environment
             if (IsDestroyed) return;
 
             IsDestroyed = true;
-            IsOccupied = false;
+            _occupants.Clear();
 
-            if (rustleRoutine != null)
+            if (_rustleRoutine != null)
             {
-                StopCoroutine(rustleRoutine);
-                rustleRoutine = null;
+                StopCoroutine(_rustleRoutine);
+                _rustleRoutine = null;
             }
             if (spotAnimator != null) spotAnimator.ResetTrigger("Rustle");
 
-            RestoreOccupant();
             OnSpotDestroyed?.Invoke();
             gameObject.SetActive(false);
         }
 
         IEnumerator RustleLoop()
         {
-            while (IsOccupied && !IsDestroyed)
+            while (_occupants.Count > 0 && !IsDestroyed)
             {
                 yield return new WaitForSeconds(Random.Range(minRustleInterval, maxRustleInterval));
 
-                if (!IsOccupied || IsDestroyed || !IsOccupantStillInside()) break;
+                if (_occupants.Count == 0 || IsDestroyed) break;
 
                 if (grassProp != null) grassProp.Rustle();
                 else if (spotAnimator != null) spotAnimator.SetTrigger("Rustle");
             }
-            rustleRoutine = null;
+            _rustleRoutine = null;
         }
 
         void OnDrawGizmos()

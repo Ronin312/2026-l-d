@@ -1980,11 +1980,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6798515034425429459}
-  - component: {fileID: 5683538801160774145}
+  - component: {fileID: 8105146966389924373}
   - component: {fileID: 6481608646814218305}
   - component: {fileID: 8453009280146296310}
   m_Layer: 7
-  m_Name: Square
+  m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2006,8 +2006,8 @@ Transform:
   - {fileID: 2313207174273257658}
   m_Father: {fileID: 1221640559797149300}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &5683538801160774145
-CircleCollider2D:
+--- !u!70 &8105146966389924373
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2032,16 +2032,17 @@ CircleCollider2D:
     m_Bits: 4294967295
   m_ContactCaptureLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 4294967295
   m_CallbackLayers:
     serializedVersion: 2
-    m_Bits: 8
-  m_IsTrigger: 1
+    m_Bits: 4294967295
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.8
+  m_Size: {x: 0.5, y: 0.85}
+  m_Direction: 0
 --- !u!114 &6481608646814218305
 MonoBehaviour:
   m_ObjectHideFlags: 0

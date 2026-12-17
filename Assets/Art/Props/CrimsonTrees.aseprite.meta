@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: CrimsonTrees
     originalName: 
-    pivot: {x: 0.4966443, y: 0}
+    pivot: {x: 0.4484848, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,7 +137,7 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 149
+      width: 165
       height: 63
     spriteID: be75e3192426f3491b28afba22f0457c
     spriteBone: []
@@ -167,9 +167,9 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 6
+        x: 22
         y: 0
-        width: 149
+        width: 165
         height: 63
       spriteId: be75e3192426f3491b28afba22f0457c
     linkedCells: []
@@ -181,4 +181,4 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   previousTextureSize: {x: 256, y: 128}
-  canvasSize: {x: 160, y: 64}
+  canvasSize: {x: 192, y: 64}

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2785310803638928155}
   - component: {fileID: 6994171502922689051}
   - component: {fileID: 2711904528232994699}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Grass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8706011031039539522, guid: 7f544d78926ae8a4e92603492aae8ede, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -113,12 +113,16 @@ MonoBehaviour:
   - {fileID: -305066666, guid: 7f544d78926ae8a4e92603492aae8ede, type: 3}
   - {fileID: -1292392964, guid: 7f544d78926ae8a4e92603492aae8ede, type: 3}
   variant: 0
-  playAnimationWhenEnemyBehind: 0
+  feetInset: 0
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  touchCooldown: 0.6
+  minMoveSpeed: 0.1
   animator: {fileID: 2785310803638928155}
   tallGrassController: {fileID: -1435074636860568072, guid: d5c722ee10989f06dbdf63300d282ece, type: 3}
-  animatorBoolName: EnemyBehind
   rustleStateName: TallGrassRustling
-  enemyTag: Enemy
+  fallbackDuration: 0.5
 --- !u!95 &2785310803638928155
 Animator:
   serializedVersion: 7
@@ -200,4 +204,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TallGrassDepth
   sortLineYOffset: -1
-  playerFeetYOffset: -0.5
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
